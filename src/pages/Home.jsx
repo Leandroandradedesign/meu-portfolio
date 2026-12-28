@@ -1,6 +1,7 @@
 import { Link } from '../components/Link'
 import { home, cases } from '../content'
-import { Container, Arrow } from '../components/ui'
+import { Container } from '../components/ui'
+import { ArrowLink } from '../components/Links'
 
 function CaseCard({ c }) {
   const to = `/${c.slug}`
@@ -13,9 +14,7 @@ function CaseCard({ c }) {
         <p className="text-small font-medium text-text-muted">{c.card.meta}</p>
         <h2 className="font-serif text-[22px]/[30px] text-text md:text-card">{c.card.titulo}</h2>
         <p className="text-body text-text-muted">{c.card.frase}</p>
-        <span className="inline-flex items-center gap-2.5 text-small text-text-muted transition-colors group-hover:text-text">
-          Ver estudo de caso <Arrow />
-        </span>
+        <ArrowLink as="span">Ver estudo de caso</ArrowLink>
       </div>
     </Link>
   )

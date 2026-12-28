@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { sobre } from '../content'
 import { Container } from '../components/ui'
+import { Tag } from '../components/Button'
 import figma from '../assets/icons/figma.svg'
 import claude from '../assets/icons/claude.svg'
 import vscode from '../assets/icons/vscode.svg'
@@ -25,14 +26,16 @@ export default function Sobre() {
   return (
     <Container className="pt-12">
       <div className="mx-auto flex max-w-column flex-col gap-20">
-        <section className="flex flex-col-reverse gap-8 sm:flex-row sm:items-start sm:gap-4">
-          <div className="flex flex-col gap-6 sm:w-[484px]">
-            <h1 className="font-serif text-[28px]/[40px] text-text md:text-title">{sobre.titulo}</h1>
-            <div className="flex flex-col gap-3">
-              {sobre.bio.map((p) => <p key={p} className="text-body text-text-muted">{p}</p>)}
-            </div>
+        {/* A foto flutua à direita e o texto contorna; abaixo da foto, o texto ocupa a largura toda */}
+        <section className="flow-root">
+          <img
+            src="/img/foto.webp" alt="Foto de Leandro Andrade" width="240" height="240"
+            className="mb-6 w-40 rounded-[24px] object-cover sm:float-right sm:mb-4 sm:ml-8 sm:w-[240px]"
+          />
+          <h1 className="font-serif text-[28px]/[40px] text-text md:text-title">{sobre.titulo}</h1>
+          <div className="mt-6 space-y-3">
+            {sobre.bio.map((p) => <p key={p} className="text-body text-text-muted">{p}</p>)}
           </div>
-          <img src="/img/foto.webp" alt="Foto de Leandro Andrade" width="200" height="200" className="size-32 rounded-full object-cover sm:ml-auto sm:size-[200px]" />
         </section>
 
         <section className="flex flex-col gap-6">
@@ -58,7 +61,7 @@ export default function Sobre() {
                 </div>
                 <p className="text-body text-text-muted">{c.texto}</p>
                 <ul className="mt-1 flex flex-wrap gap-2">
-                  {c.tags.map((t) => <li key={t} className="rounded-pill border border-border bg-surface px-3 py-1 text-[12px] font-medium leading-5 text-text">{t}</li>)}
+                  {c.tags.map((t) => <li key={t}><Tag>{t}</Tag></li>)}
                 </ul>
               </li>
             ))}

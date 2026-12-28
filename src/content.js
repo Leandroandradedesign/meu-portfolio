@@ -7,6 +7,7 @@ export const site = {
   email: 'leandroandradedesign@gmail.com',
   linkedin: 'https://linkedin.com/in/leandroandradedesign',
   cv: '/CV-Leandro-Andrade-Product-Designer.pdf',
+  disponibilidade: 'Disponível para novas oportunidades como Product Designer sênior.',
 }
 
 export const home = {

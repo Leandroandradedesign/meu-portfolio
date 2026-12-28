@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import { Link } from './Link'
+import { NavLink, TextLink } from './Links'
+import { Button, IconCopy, IconCheck } from './Button'
 import { site } from '../content'
 
 // Texto com **destaque** e [links](url), no padrão do Figma:
@@ -8,7 +11,7 @@ export function Rich({ s }) {
   return parts.map((p, i) => {
     if (p.startsWith('**')) return <strong key={i} className="font-medium text-text">{p.slice(2, -2)}</strong>
     const link = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (link) return <a key={i} href={link[2]} className="text-text underline underline-offset-4">{link[1]}</a>
+    if (link) return <TextLink key={i} to={link[2]} className="text-text">{link[1]}</TextLink>
     return p
   })
 }
@@ -21,53 +24,60 @@ export function Container({ children, className = '' }) {
   return <div className={`mx-auto w-full max-w-page px-6 ${className}`}>{children}</div>
 }
 
-const navLink = 'text-nav font-medium text-text-muted transition-colors hover:text-text'
-
 export function Header() {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-bg/90 backdrop-blur">
       <Container className="flex h-20 items-center justify-between gap-4">
         <Link to="/" className="font-serif text-[14px] font-medium text-text">{site.nome}</Link>
-        <nav className="flex items-center gap-5 sm:gap-10">
-          <Link to="/#projetos" className={navLink}>Projetos</Link>
-          <Link to="/sobre" className={navLink}>Sobre</Link>
-          <a href={site.cv} download className={navLink}>Baixar CV</a>
-          <a
-            href={`mailto:${site.email}`}
-            className="hidden items-center gap-2 rounded-pill border border-border bg-surface px-3 py-1 text-label font-medium text-text transition-colors hover:border-text-muted sm:inline-flex"
-          >
-            <span className="size-1.5 rounded-full bg-success" aria-hidden />
-            Aberto a oportunidades
-          </a>
+        <nav className="flex items-center gap-6 sm:gap-10">
+          <NavLink to="/#projetos">Projetos</NavLink>
+          <NavLink to="/sobre">Sobre</NavLink>
+          <NavLink to="#contato">Contato</NavLink>
         </nav>
       </Container>
     </header>
   )
 }
 
-export function Footer() {
-  const a = 'underline underline-offset-4 hover:text-text'
+// Copia o e-mail: o link mailto falha no computador de quem usa e-mail no navegador.
+function CopiarEmail() {
+  const [copiado, setCopiado] = useState(false)
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email)
+      setCopiado(true)
+      setTimeout(() => setCopiado(false), 2000)
+    } catch {
+      window.location.href = `mailto:${site.email}`
+    }
+  }
   return (
-    <footer className="mt-24 border-t border-border">
-      <Container className="flex flex-col gap-3 py-7 text-nav text-text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          Construído com <a className={a} href="https://react.dev">React</a>,{' '}
-          <a className={a} href="https://vite.dev">Vite</a> e{' '}
-          <a className={a} href="https://claude.ai/code">Claude Code</a>.
-        </p>
-        <div className="flex gap-10">
-          <a className="hover:text-text" href={site.linkedin}>LinkedIn</a>
-          <a className="hover:text-text" href={`mailto:${site.email}`}>{site.email}</a>
-        </div>
-      </Container>
-    </footer>
+    <Button onClick={copiar} icon={copiado ? <IconCheck /> : <IconCopy />}>
+      <span aria-live="polite">{copiado ? 'Copiado' : 'Copiar'}</span>
+    </Button>
   )
 }
 
-export function Arrow() {
+export function Footer() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className="transition-transform group-hover:translate-x-1">
-      <path d="M13.333 8H2.667M10 11.333 13.333 8 10 4.667" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <footer id="contato" className="mt-24 border-t border-border">
+      <Container className="py-14">
+        <div className="flex max-w-column flex-col gap-3">
+          <h2 className="font-serif text-heading text-text">Vamos conversar?</h2>
+          <p className="text-body text-text-muted">{site.disponibilidade}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-4">
+            <TextLink to={`mailto:${site.email}`} className="text-body font-medium text-text">{site.email}</TextLink>
+            <CopiarEmail />
+          </div>
+          <div className="flex gap-6 text-small text-text-muted">
+            <TextLink to={site.linkedin}>LinkedIn</TextLink>
+            <TextLink to={site.cv} download>Baixar CV (PDF)</TextLink>
+          </div>
+        </div>
+        <p className="mt-12 border-t border-border pt-6 text-nav text-text-muted">
+          Desenhado no Figma e construído com <TextLink to="https://claude.ai/code">Claude Code</TextLink>.
+        </p>
+      </Container>
+    </footer>
   )
 }

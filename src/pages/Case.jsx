@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from '../components/Link'
 import { cases } from '../content'
-import { Container, Label, Rich, Arrow } from '../components/ui'
+import { Container, Label, Rich } from '../components/ui'
+import { Arrow } from '../components/Links'
 import mapaSol from '../assets/mapa-sol.svg?raw'
 
 // O SVG do mapa vem com largura fixa; tirar width/height deixa ele fluido.

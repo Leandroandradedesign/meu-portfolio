@@ -40,7 +40,7 @@ Quem lê tem de 2 a 5 minutos, muitas vezes no celular. Hierarquia clara e leitu
 ## Princípios
 
 1. **A tipografia carrega a assinatura.** Libre Baskerville nos títulos, Geist no texto. Poucos tamanhos.
-2. **Cor quase ausente.** Fundo quase branco e tons de cinza neutro (zinc). A única cor é o ponto verde do selo "Aberto a oportunidades".
+2. **Cor quase ausente.** Fundo quase branco e tons de cinza neutro (zinc). Ilustrações da home e foto em tons de cinza; só as imagens dos cases têm cor, porque nelas a cor é informação.
 3. **Prova antes da narrativa.** Sem cartões de números: os números ficam no corpo do case, com o texto exato do que medem.
 4. **Uma ilustração por case, só na home.** Os cartões da home usam ilustrações isométricas de traço fino (feitas pelo Leandro), para padronizar os três cases. Dentro do case, só imagens do trabalho real.
 5. **Nada que não ajude a decidir.** Sem animação decorativa, sem ornamento.
@@ -54,7 +54,6 @@ Quem lê tem de 2 a 5 minutos, muitas vezes no celular. Hierarquia clara e leitu
 - **text-muted (#52525b):** texto corrido, metadados, rótulos e navegação.
 - **text-subtle (#71717a):** anotações secundárias.
 - **border (#e0e0e5):** divisórias finas.
-- **success (#219954):** só o ponto do selo de disponibilidade.
 
 ## Tipografia
 
@@ -70,15 +69,33 @@ Quem lê tem de 2 a 5 minutos, muitas vezes no celular. Hierarquia clara e leitu
 - **Home:** abertura (título + dois parágrafos) → "Projetos selecionados" → três cartões (ilustração à esquerda, texto à direita; empilham no celular).
 - **Case (modelo Andrea Vollendorf):** sobretítulo com o cliente → título → resumo com uma frase em destaque → linha fina e dois campos (Função, Período) → imagem de abertura (a Logicalis não tem) → seções.
 - **Seção do case:** sobretítulo (rótulo) → título-afirmação (heading) → corpo. Seções separadas por 72px.
-- **Sobre:** título + bio com foto → ferramentas → linha do tempo.
+- **Sobre:** foto de 240px com raio de 24px flutuando à direita, com título e bio contornando (como no site da Andrea Vollendorf); abaixo da foto, o texto ocupa a largura toda. No celular, a foto vem antes do título, com 160px. Depois: ferramentas → linha do tempo.
 
 ## Componentes
 
-- **Cabeçalho:** nome à esquerda (Libre Baskerville Medium 14); Projetos, Sobre, Baixar CV e o selo "Aberto a oportunidades" (pílula com borda e ponto verde, abre o e-mail).
+- **Cabeçalho:** só navegação. Nome à esquerda (Libre Baskerville Medium 14); Projetos, Sobre e Contato (leva ao rodapé). Sem CV e sem selo de disponibilidade no topo: o leitor deve ir para os cases antes.
 - **Cartão de case:** fundo `surface`, raio 16, padding 16; ilustração em `surface-subtle`; meta (cliente • tipo • ano), título, uma frase, "Ver estudo de caso →".
 - **Destaque:** barra vertical de 2px à esquerda e texto em `quote`.
 - **Tabela:** linhas com borda superior fina, sem fundo.
-- **Rodapé:** "Construído com React, Vite e Claude Code." à esquerda; LinkedIn e e-mail à direita.
+- **Rodapé (componente "Rodapé" no Figma):** bloco de contato "Vamos conversar?", frase de disponibilidade, e-mail visível com botão Copiar (o mailto falha no computador de quem usa e-mail no navegador), LinkedIn e "Baixar CV (PDF)"; abaixo, "Desenhado no Figma e construído com Claude Code." Sem WhatsApp: o número fica só no CV.
+- **CV:** só no rodapé, que aparece em todas as páginas. Um único lugar, um único estilo.
+
+## Botões e links
+
+Quatro padrões, um por função (componentes no Figma e em `src/components/Button.jsx` e `Links.jsx`):
+
+| Padrão | Uso | Visual | Hover |
+|---|---|---|---|
+| Link de navegação | menu do cabeçalho | Geist Medium 12, `text-muted` | escurece |
+| Link com seta | ir para outra página (Ver estudo de caso, Próximo case) | texto + seta | escurece; a seta anda 4px |
+| Link de texto | links soltos e no texto (LinkedIn, CV, e-mail, créditos) | herda a cor do texto; sublinhado fino `border`, 4px abaixo | o sublinhado escurece |
+| Botão | ação na própria página (Copiar) | pílula com borda, fundo branco, ícone + Geist Medium 12 | a borda escurece |
+
+- **Tag não é botão:** plana, fundo `surface-subtle`, sem borda, texto `text-muted`. Clicável tem borda e parece levantado; o que só informa é plano.
+- **Sem botão principal:** a ação principal é ler os cases, e o cartão inteiro é o link.
+- **Foco no teclado:** contorno de 2px na cor `text`, 2px de folga, em todos os elementos.
+- **Área de toque:** mínimo de 44px no celular (o Botão cresce a área sem mudar o visual).
+- **Link sempre sublinhado:** a cor sozinha não distingue link de texto.
 
 ## O que não fazer
 
