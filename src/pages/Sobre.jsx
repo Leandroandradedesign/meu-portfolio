@@ -32,7 +32,7 @@ export default function Sobre() {
               {sobre.bio.map((p) => <p key={p} className="text-body text-text-muted">{p}</p>)}
             </div>
           </div>
-          <img src="/img/foto.webp" alt="Foto de Leandro Andrade" width="200" height="200" className="size-32 rounded-full object-cover grayscale sm:ml-auto sm:size-[200px]" />
+          <img src="/img/foto.webp" alt="Foto de Leandro Andrade" width="200" height="200" className="size-32 rounded-full object-cover sm:ml-auto sm:size-[200px]" />
         </section>
 
         <section className="flex flex-col gap-6">
