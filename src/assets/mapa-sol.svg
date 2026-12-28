@@ -1,0 +1,66 @@
+      <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 10 1000 690">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a1a1aa"/></marker>
+        </defs>
+        <g fill="none" stroke="#a1a1aa" stroke-width="1.5" marker-end="url(#ar)">
+          <path d="M500 70 V106"/>
+          <path d="M500 170 V195 H170 V216"/>
+          <path d="M500 195 H620 V216"/>
+          <path d="M620 280 V300 H415 V326"/>
+          <path d="M620 280 V326"/>
+          <path d="M620 280 V300 H825 V326"/>
+          <path d="M415 420 V445 H560 V466"/>
+          <path d="M620 420 V466" stroke-dasharray="5 4"/>
+          <path d="M620 540 V596"/>
+          <path d="M170 300 V640 H326"/>
+          <path d="M920 375 H955 V640 H674" stroke-dasharray="5 4"/>
+          <path d="M770 505 H796"/>
+        </g>
+        <g font-family="Geist" font-size="12" fill="#71717a">
+          <text x="628" y="455">se aceitar</text>
+          <text x="945" y="600" text-anchor="end">depois de 2 tentativas</text>
+        </g>
+
+        <!-- início -->
+        <rect x="370" y="20" width="260" height="50" rx="25" fill="#18181b"/>
+        <text x="500" y="50" text-anchor="middle" font-family="Geist" font-size="14" font-weight="600" fill="#fff">Mensagem no WhatsApp da loja</text>
+
+        <!-- 1 identificação -->
+        <rect x="370" y="110" width="260" height="60" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="390" y="134" font-family="Geist" font-size="11" font-weight="600" fill="#18181b" letter-spacing="1">1 · IDENTIFICAÇÃO</text>
+        <text x="390" y="155" font-family="Geist" font-size="14" fill="#18181b">Já é cliente ou é lead novo?</text>
+
+        <!-- cliente existente -->
+        <rect x="40" y="220" width="260" height="80" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="60" y="246" font-family="Geist" font-size="14" font-weight="600" fill="#18181b">Cliente existente</text>
+        <text font-family="Geist" font-size="13" fill="#52525b"><tspan x="60" y="268">Continuidade antes de triagem:</tspan><tspan x="60" y="286">encaminha sem repetir perguntas</tspan></text>
+
+        <!-- 2 escuta -->
+        <rect x="470" y="220" width="300" height="60" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="490" y="244" font-family="Geist" font-size="11" font-weight="600" fill="#18181b" letter-spacing="1">2 · ESCUTA DA INTENÇÃO</text>
+        <text x="490" y="265" font-family="Geist" font-size="14" fill="#18181b">Lead novo: o que a pessoa quer?</text>
+
+        <!-- ramos -->
+        <rect x="320" y="330" width="190" height="90" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="338" y="356" font-family="Geist" font-size="14" font-weight="600" fill="#18181b">Quer contratar</text>
+        <text font-family="Geist" font-size="13" fill="#52525b"><tspan x="338" y="378">Segue direto para</tspan><tspan x="338" y="396">a qualificação</tspan></text>
+
+        <rect x="525" y="330" width="190" height="90" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="543" y="356" font-family="Geist" font-size="14" font-weight="600" fill="#18181b">Dúvida ou preço</text>
+        <text font-family="Geist" font-size="13" fill="#52525b"><tspan x="543" y="378">Acolhe e explica, depois</tspan><tspan x="543" y="396">convida para avaliação</tspan><tspan x="543" y="414">sem compromisso</tspan></text>
+
+        <rect x="730" y="330" width="190" height="90" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="748" y="356" font-family="Geist" font-size="14" font-weight="600" fill="#18181b">Intenção pouco clara</text>
+        <text font-family="Geist" font-size="13" fill="#52525b"><tspan x="748" y="378">Faz uma pergunta</tspan><tspan x="748" y="396">direta, uma de cada vez</tspan></text>
+
+        <!-- 3 qualificação -->
+        <rect x="470" y="470" width="300" height="70" rx="12" fill="#fff" stroke="#e0e0e5"/>
+        <text x="490" y="494" font-family="Geist" font-size="11" font-weight="600" fill="#18181b" letter-spacing="1">3 · QUALIFICAÇÃO</text>
+        <text font-family="Geist" font-size="13" fill="#18181b"><tspan x="490" y="514">Cidade primeiro. Dentro da área,</tspan><tspan x="490" y="531">coleta só o essencial.</tspan></text>
+        <text font-family="Geist" font-size="12" fill="#a33a2a"><tspan x="804" y="500">Fora da área:</tspan><tspan x="804" y="516">encerra com educação</tspan></text>
+
+        <!-- 4 handoff -->
+        <rect x="330" y="600" width="340" height="80" rx="12" fill="#18181b"/>
+        <text x="352" y="626" font-family="Geist" font-size="11" font-weight="600" fill="#a1a1aa" letter-spacing="1">4 · HANDOFF</text>
+        <text font-family="Geist" font-size="14" fill="#fff"><tspan x="352" y="648">Mensagem exata, a Sol para</tspan><tspan x="352" y="667">e o atendente assume no WhatsApp</tspan></text>
+      </svg>

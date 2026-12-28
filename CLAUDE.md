@@ -13,28 +13,29 @@ npm run lint     # verifica erros de código com ESLint
 
 ## Stack
 
-- **React 19** + **Vite 8** — sem roteador, aplicação de página única (SPA)
+- **React 19** + **Vite 8** — aplicação de página única (SPA) com roteador próprio mínimo
 - **Tailwind CSS v4** via plugin Vite (`@tailwindcss/vite`) — sem `tailwind.config.js`
-- Fontes via Google Fonts: **Bricolage Grotesque** (títulos) e **Inter** (corpo)
+- Fontes via Google Fonts: ver `DESIGN.md` (fonte única da direção visual)
 
 ## Arquitetura
 
-Toda a interface vive em `src/App.jsx`. Não há componentes separados ainda — o conteúdo (projetos, textos) fica no topo do arquivo como arrays/objetos, e o JSX abaixo consome esses dados.
+- `src/content.js`: todo o texto e as imagens (home, Sobre e os 3 cases). Editar conteúdo é aqui.
+- `src/App.jsx`: cabeçalho, página da vez e rodapé. `src/router.js` + `src/components/Link.jsx`: roteador mínimo (sem biblioteca); `vercel.json` manda toda rota para o index.html.
+- `src/pages/`: Home, Case (modelo único para os 3 cases, blocos p/list/quote/img/map/compare) e Sobre.
+- `src/components/ui.jsx`: Header, Footer, Label, Rich (texto com **destaque**), Container.
+- Imagens em `public/img/`; mapa da Sol em `src/assets/mapa-sol.svg` (inline, usa a Geist da página).
 
 ## Tokens de design
 
-`src/index.css` é o único lugar para mudar cores e fontes — usa `@theme` do Tailwind v4:
+Fluxo: `DESIGN.md` (direção) → `tokens.json` (valores) → `node scripts/build-tokens.js` → `src/tokens.css` (`@theme` do Tailwind v4, gerado: não editar à mão).
+`src/index.css` só importa o Tailwind e o `tokens.css`.
 
-```css
-@theme {
-  --color-primary: oklch(55% 0.2 270); /* mudar 270 muda o matiz de toda a UI */
-  --font-heading: "Bricolage Grotesque", sans-serif;
-  --font-body: "Inter", sans-serif;
-}
-```
+Classes geradas pelos tokens: `text-text`, `bg-surface`, `font-serif`, `text-body`, `rounded-card`, `max-w-page`, `max-w-column`.
+Atenção: no Tailwind, `max-w-prose` é uma classe pronta (65ch); por isso o token da coluna se chama `column`.
 
-Tokens de cor são usados no JSX como `text-(--color-primary)`, `bg-(--color-bg)` etc.
-Tokens de fonte são usados como classes utilitárias: `font-heading`, `font-body`.
+## Estado do projeto
+
+Leia `PROJECT.md` (contexto, briefing, log) e `ANDAMENTO.md` (passos e status). Ao fechar uma sessão: atualize o status no `ANDAMENTO.md`, registre no `## Log` do `PROJECT.md` e rode `python3 ~/Desktop/trabalho/os/ferramentas/painel.py`.
 
 ## Contexto do projeto
 

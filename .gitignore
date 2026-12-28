@@ -25,3 +25,8 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+# Notas pessoais do projeto (não publicar)
+PROJECT.md
+ANDAMENTO.md
+.playwright-mcp

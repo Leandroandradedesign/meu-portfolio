@@ -1,25 +1,45 @@
-/* Gerado automaticamente por scripts/build-tokens.js */
-/* Não edite manualmente — edite tokens.json */
+/* Gerado por scripts/build-tokens.js. Não edite: edite tokens.json */
 
 @theme {
-  --color-bg: #18181b;  /* Fundo principal */
-  --color-bg-elevated: #27272a;  /* Cards e superfícies elevadas */
-  --color-bg-subtle: #3f3f46;  /* Hover e áreas sutis */
-  --color-text: #ffffff;  /* Texto principal e títulos */
-  --color-text-muted: #a1a1aa;  /* Corpo de texto e nav em repouso */
-  --color-text-secondary: #52525b;  /* Metadados e rótulos secundários */
-  --color-accent: #f43f5e;  /* Rose-500 — acento único da marca */
-  --color-border: #3f3f46;  /* Bordas sutis */
+  --color-bg: #fafafb;  /* Fundo da página */
+  --color-surface: #ffffff;  /* Cartões de case na home */
+  --color-surface-subtle: #f3f3f4;  /* Fundo das imagens e do mapa */
+  --color-text: #18181b;  /* Títulos, texto em destaque, links */
+  --color-text-muted: #52525b;  /* Texto corrido, metadados, rótulos */
+  --color-text-subtle: #71717a;  /* Anotações secundárias */
+  --color-border: #e0e0e5;  /* Divisórias finas e bordas */
+  --color-accent: #18181b;  /* Igual ao texto: sem cor de marca na v1 */
+  --color-success: #219954;  /* Ponto do selo Aberto a oportunidades */
 
-  --font-size-display: 42px;
-  --font-size-body: 16px;
-  --font-size-nav: 16px;
-  --font-size-label: 14px;
+  --font-serif: "Libre Baskerville", Georgia, serif;  /* Títulos */
+  --font-sans: Geist, system-ui, sans-serif;  /* Texto */
 
-  --line-height-display: 48px;
-  --line-height-body: 26px;
-  --line-height-nav: 24px;
-  --line-height-label: 22px;
+  --radius-card: 16px;  /* Cartões e imagens */
+  --radius-pill: 999px;  /* Selo Aberto a oportunidades */
 
-  --font-base: "Plus Jakarta Sans", sans-serif;
+  --container-page: 1156px;  /* Largura máxima do conteúdo */
+  --container-column: 700px;  /* Coluna de leitura */
+
+  --text-display: 36px;  /* Abertura da home (serifada) */
+  --text-display--line-height: 46px;
+  --text-title: 34px;  /* Título do case e do Sobre (serifada) */
+  --text-title--line-height: 48px;
+  --text-card: 26px;  /* Título do cartão de case (serifada) */
+  --text-card--line-height: 32px;
+  --text-heading: 24px;  /* Título de seção (serifada) */
+  --text-heading--line-height: 34px;
+  --text-quote: 20px;  /* Destaque com barra (serifada) */
+  --text-quote--line-height: 32px;
+  --text-company: 18px;  /* Empresa na linha do tempo (serifada) */
+  --text-company--line-height: 26px;
+  --text-body: 16px;  /* Texto corrido */
+  --text-body--line-height: 28px;
+  --text-small: 14px;  /* Tabelas e campos */
+  --text-small--line-height: 22px;
+  --text-caption: 13px;  /* Legendas */
+  --text-caption--line-height: 22px;
+  --text-label: 12px;  /* Sobretítulos e rótulos (caixa alta, 6%) */
+  --text-label--line-height: 20px;
+  --text-nav: 12px;  /* Menu e índice */
+  --text-nav--line-height: 24px;
 }

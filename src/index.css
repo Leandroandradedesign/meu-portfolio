@@ -1,2 +1,18 @@
 @import "tailwindcss";
 @import "./tokens.css";
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  /* Seções do case não ficam escondidas atrás do cabeçalho fixo */
+  [id] { scroll-margin-top: 96px; }
+  ::selection { background: var(--color-text); color: var(--color-bg); }
+}
+
+/* Mapa de comportamento: o SVG ocupa a largura do contêiner */
+.mapa svg { width: 100%; height: auto; display: block; }
