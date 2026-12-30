@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 // Estrutura do site: cabeçalho, a página da vez e rodapé.
 // O conteúdo (textos e imagens) fica em src/content.js.
 import { usePath } from './router'
@@ -8,6 +9,7 @@ import Case from './pages/Case'
 import Sobre from './pages/Sobre'
 
 function NaoEncontrada() {
+  useEffect(() => { document.title = 'Página não encontrada — Leandro Andrade' }, [])
   return (
     <Container className="pt-12">
       <h1 className="font-serif text-title text-text">Página não encontrada.</h1>

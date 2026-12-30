@@ -42,7 +42,7 @@ Quem lê tem de 2 a 5 minutos, muitas vezes no celular. Hierarquia clara e leitu
 1. **A tipografia carrega a assinatura.** Libre Baskerville nos títulos, Geist no texto. Poucos tamanhos.
 2. **Cor quase ausente.** Fundo quase branco e tons de cinza neutro (zinc). Ilustrações da home e foto em tons de cinza; só as imagens dos cases têm cor, porque nelas a cor é informação.
 3. **Prova antes da narrativa.** Sem cartões de números: os números ficam no corpo do case, com o texto exato do que medem.
-4. **Uma ilustração por case, só na home.** Os cartões da home usam ilustrações isométricas de traço fino (feitas pelo Leandro), para padronizar os três cases. Dentro do case, só imagens do trabalho real.
+4. **Uma ilustração por case, só na home.** Os cartões da home usam ilustrações isométricas de traço fino (feitas pelo Leandro), para padronizar os três cases. Dentro do case, só imagens do trabalho real. Toda imagem do case amplia ao toque (ícone de ampliar no canto; abre no tamanho da tela; fundo escuro (cor `text`, #18181b) para a imagem clara se destacar, legenda em branco a 70%; fecha pelo botão de X só com ícone (44px, branco a 10%, hover a 20%), pela tecla Esc ou com um clique fora; sem cursor de lupa. O botão Copiar mantém o texto: o "Copiado" é a confirmação). No celular, a pessoa amplia com os dedos; sem texto de instrução (gesto conhecido; o ícone na miniatura já indica que abre). O mapa do Nedion (SVG embutido, para usar a Geist, sem fundo próprio) segue o mesmo comportamento, mas ampliado vai dentro de um cartão claro (`surface-subtle`), como as imagens.
 5. **Nada que não ajude a decidir.** Sem animação decorativa, sem ornamento.
 
 ## Cores
@@ -73,7 +73,7 @@ Quem lê tem de 2 a 5 minutos, muitas vezes no celular. Hierarquia clara e leitu
 
 ## Componentes
 
-- **Cabeçalho:** só navegação. Nome à esquerda (Libre Baskerville Medium 14); Projetos, Sobre e Contato (leva ao rodapé). Sem CV e sem selo de disponibilidade no topo: o leitor deve ir para os cases antes.
+- **Cabeçalho:** só navegação. Nome à esquerda (Libre Baskerville Medium 14); Projetos, Sobre e Contato (leva ao rodapé). Sem CV e sem selo de disponibilidade no topo: o leitor deve ir para os cases antes. Some ao rolar para baixo e volta ao rolar para cima (reage após 10px, nunca some perto do topo, volta se receber foco pelo teclado, sem animação para quem pede menos movimento). O índice dos cases não acompanha: fica no lugar, com mais espaço acima quando o cabeçalho some.
 - **Cartão de case:** fundo `surface`, raio 16, padding 16; ilustração em `surface-subtle`; meta (cliente • tipo • ano), título, uma frase, "Ver estudo de caso →".
 - **Destaque:** barra vertical de 2px à esquerda e texto em `quote`.
 - **Tabela:** linhas com borda superior fina, sem fundo.

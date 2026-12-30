@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from '../components/Link'
 import { cases } from '../content'
 import { Container, Label, Rich } from '../components/ui'
@@ -8,17 +8,81 @@ import mapaSol from '../assets/mapa-sol.svg?raw'
 // O SVG do mapa vem com largura fixa; tirar width/height deixa ele fluido.
 const mapa = mapaSol.replace(/\swidth="1000" height="690"/, '')
 
-function Figure({ b }) {
+function IconExpand() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9" />
+    </svg>
+  )
+}
+
+// Figura que amplia ao toque: abre em tela cheia (dialog nativo; fecha pelo botão, Esc ou clique fora).
+// Abre no tamanho da tela; no celular, a pessoa amplia com os dedos (pinça), como na galeria.
+function Ampliavel({ alt, caption, miniatura, grande }) {
+  const ref = useRef(null)
+  const fecharRef = useRef(null)
+  const abrir = () => { ref.current.showModal(); fecharRef.current.focus(); document.body.style.overflow = 'hidden' }
+  const fechar = () => ref.current.close()
   return (
     <figure className="flex flex-col gap-3">
-      <div className="overflow-hidden rounded-card bg-surface-subtle">
+      <button
+        type="button" onClick={abrir} aria-label={`Ampliar: ${alt}`}
+        className="group relative block cursor-zoom-in overflow-hidden rounded-card bg-surface-subtle text-left"
+      >
+        {miniatura}
+        <span className="absolute right-3 bottom-3 flex size-8 items-center justify-center rounded-pill border border-border bg-surface/90 text-text-muted transition-colors group-hover:text-text">
+          <IconExpand />
+        </span>
+      </button>
+      {caption && <figcaption className="text-caption text-text-muted">{caption}</figcaption>}
+      <dialog
+        ref={ref} onClose={() => { document.body.style.overflow = '' }} onClick={fechar}
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-text p-0 backdrop:bg-text"
+      >
+        <div className="flex min-h-full flex-col items-center justify-center gap-4 px-4 py-16 md:p-10">
+          {grande}
+          {caption && <p className="max-w-column text-center text-caption text-white/70">{caption}</p>}
+        </div>
+        <button
+          ref={fecharRef} type="button" onClick={fechar} aria-label="Fechar"
+          className="fixed top-3 right-3 flex size-11 cursor-pointer items-center justify-center rounded-pill bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-white"
+        >
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+      </dialog>
+    </figure>
+  )
+}
+
+function Figure({ b }) {
+  return (
+    <Ampliavel
+      alt={b.alt} caption={b.caption}
+      miniatura={
         <img
           src={b.src} alt={b.alt} width={b.w} height={b.h} loading="lazy"
           className={b.fit ? 'mx-auto aspect-[700/420] h-auto w-full object-contain p-6' : 'h-auto w-full'}
         />
-      </div>
-      {b.caption && <figcaption className="text-caption text-text-muted">{b.caption}</figcaption>}
-    </figure>
+      }
+      grande={
+        <img
+          src={b.src} alt=""
+          className="h-auto max-h-[calc(100dvh-12rem)] w-auto max-w-full object-contain"
+        />
+      }
+    />
+  )
+}
+
+const MAPA_ALT = 'Mapa de comportamento da Sol: identificação, escuta da intenção, qualificação e handoff'
+
+function Mapa({ b }) {
+  return (
+    <Ampliavel
+      alt={MAPA_ALT} caption={b.caption}
+      miniatura={<div className="mapa p-4 md:p-8" role="img" aria-label={MAPA_ALT} dangerouslySetInnerHTML={{ __html: mapa }} />}
+      grande={<div className="mapa w-full rounded-card bg-surface-subtle p-4 md:w-[min(1100px,90vw,calc((100dvh-12rem)*1.4))] md:p-8" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mapa }} />}
+    />
   )
 }
 
@@ -48,11 +112,7 @@ function Bloco({ b }) {
     case 'img':
       return <Figure b={b} />
     case 'map':
-      return (
-        <figure className="overflow-x-auto rounded-card bg-surface-subtle p-6 md:p-8">
-          <div className="mapa min-w-[600px]" role="img" aria-label="Mapa de comportamento da Sol: identificação, escuta da intenção, qualificação e handoff" dangerouslySetInnerHTML={{ __html: mapa }} />
-        </figure>
-      )
+      return <Mapa b={b} />
     case 'compare':
       return (
         <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">

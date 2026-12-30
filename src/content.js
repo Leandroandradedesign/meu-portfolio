@@ -66,7 +66,7 @@ export const cases = [
     funcao: 'Product Designer\n(colaboração com a Nossa Equipe)',
     periodo: '2026',
     abertura: {
-      src: '/img/nedion/chat.webp', w: 1600, h: 1040,
+      src: '/img/nedion/chat.webp', w: 2560, h: 1664,
       alt: 'Tela de chat do Nedion: o Master no topo, os Nedions na lista e um cartão de aprovação acima do campo de mensagem',
       caption: 'O chat com os agentes: antes de gravar a visita na agenda, o Nedion espera a aprovação de uma pessoa.',
     },
@@ -114,7 +114,7 @@ export const cases = [
           { t: 'map' },
           { t: 'p', s: '**Tom e handoff.** A Sol conversa como um atendente bem treinado: uma pergunta por vez, sem menus nem linguagem robótica. Quando uma pessoa da equipe entra na conversa pelo próprio WhatsApp, a Sol para, e para o cliente a conversa segue sem interrupção.' },
           { t: 'p', s: '**Validação.** O primeiro protótipo, no Zaia, foi aprovado pelo sócio da empresa. Na plataforma NEDION, a Sol foi testada internamente e aguarda a entrada em produção.' },
-          { t: 'img', src: '/img/nedion/atendimento.webp', w: 1600, h: 1040,
+          { t: 'img', src: '/img/nedion/atendimento.webp', w: 2560, h: 1664,
             alt: 'Tela de atendimento: a Sol qualifica uma lead no WhatsApp e encaminha para a equipe',
             caption: 'A Sol atende e encaminha para a equipe. O estado de cada conversa aparece de relance, assumir é um clique e o handoff fica registrado no histórico.' },
         ],

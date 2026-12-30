@@ -12,14 +12,10 @@
   /* Seções do case não ficam escondidas atrás do cabeçalho fixo */
   [id] { scroll-margin-top: 96px; }
   ::selection { background: var(--color-text); color: var(--color-bg); }
+  /* Foco visível no teclado: igual em todos os navegadores (na base, para os componentes poderem ajustar) */
+  :focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; border-radius: 4px; }
 }
 
 /* Mapa de comportamento: o SVG ocupa a largura do contêiner */
 .mapa svg { width: 100%; height: auto; display: block; }
 
-/* Foco visível no teclado: igual em todos os navegadores */
-:focus-visible {
-  outline: 2px solid var(--color-text);
-  outline-offset: 2px;
-  border-radius: 4px;
-}

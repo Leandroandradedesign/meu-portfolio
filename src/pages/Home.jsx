@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Link } from '../components/Link'
 import { home, cases } from '../content'
 import { Container } from '../components/ui'
@@ -21,6 +22,7 @@ function CaseCard({ c }) {
 }
 
 export default function Home() {
+  useEffect(() => { document.title = 'Leandro Andrade — Product Designer' }, [])
   return (
     <Container className="pt-12 md:pt-12">
       <section className="max-w-column">

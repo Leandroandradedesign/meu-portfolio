@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from './Link'
 import { NavLink, TextLink } from './Links'
 import { Button, IconCopy, IconCheck } from './Button'
@@ -24,12 +24,39 @@ export function Container({ children, className = '' }) {
   return <div className={`mx-auto w-full max-w-page px-6 ${className}`}>{children}</div>
 }
 
+// Cabeçalho que some ao rolar para baixo e volta ao rolar para cima.
+// Só reage depois de 10px numa direção (não treme) e nunca some perto do topo.
+function useEscondeAoRolar() {
+  const [escondido, setEscondido] = useState(false)
+  useEffect(() => {
+    let ultimo = window.scrollY
+    let agendado = false
+    const verificar = () => {
+      agendado = false
+      const y = window.scrollY
+      if (y < 80) setEscondido(false)
+      else if (y - ultimo > 10) setEscondido(true)
+      else if (ultimo - y > 10) setEscondido(false)
+      else return
+      ultimo = y
+    }
+    const aoRolar = () => { if (!agendado) { agendado = true; requestAnimationFrame(verificar) } }
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    return () => window.removeEventListener('scroll', aoRolar)
+  }, [])
+  return [escondido, setEscondido]
+}
+
 export function Header() {
+  const [escondido, setEscondido] = useEscondeAoRolar()
   return (
-    <header className="sticky top-0 z-10 border-b border-border bg-bg/90 backdrop-blur">
+    <header
+      onFocus={() => setEscondido(false)}
+      className={`sticky top-0 z-10 border-b border-border bg-bg/90 backdrop-blur transition-transform duration-300 ease-out motion-reduce:transition-none ${escondido ? '-translate-y-full' : 'translate-y-0'}`}
+    >
       <Container className="flex h-20 items-center justify-between gap-4">
-        <Link to="/" className="font-serif text-[14px] font-medium text-text">{site.nome}</Link>
-        <nav className="flex items-center gap-6 sm:gap-10">
+        <Link to="/" className="shrink-0 whitespace-nowrap font-serif text-[14px] font-medium text-text">{site.nome}</Link>
+        <nav className="flex items-center gap-5 sm:gap-10">
           <NavLink to="/#projetos">Projetos</NavLink>
           <NavLink to="/sobre">Sobre</NavLink>
           <NavLink to="#contato">Contato</NavLink>
